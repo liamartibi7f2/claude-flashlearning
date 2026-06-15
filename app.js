@@ -1,5 +1,5 @@
 ﻿/* ============================================================
-   Flashcard Quiz App — All JavaScript
+   Claude Flashlearning — All JavaScript
    ============================================================ */
 
 // ===== 1. CONSTANTS =====
@@ -8,12 +8,6 @@ const BACKUP_KEY = 'flashcardApp_backup';
 const APP_VERSION = 1;
 const MS_PER_DAY = 86400000;
 const MS_PER_MIN = 60000;
-
-/** Pre-built deck: 100 Câu Luật Hành chính (imported with one click) */
-const PRESET_DECK_NAME = '100 Câu Luật Hành chính (Tháng 6/2026)';
-
-/** Pre-built deck data for one-click import */
-const PRESET_DECK = {"id":"d_lhc_100_930849","name":"100 Câu Luật Hành chính (Tháng 6/2026)","description":"100 câu hỏi trắc nghiệm ôn thi môn Luật Hành chính - Có đáp án","cards":[{"front":"Câu 1: Luật Hành chính Việt Nam điều chỉnh các quan hệ xã hội nào dưới đây?","back":"✅ Đáp án: A. Các quan hệ xã hội phát sinh trong quá trình thực hiện hoạt động chấp hành và điều hành của Nhà nước."},{"front":"Câu 2: Phương pháp điều chỉnh của Luật Hành chính là gì?","back":"✅ Đáp án: B. Phương pháp mệnh lệnh – đơn phương dựa trên quan hệ quyền uy và phục tùng trong quản lý nhà nước."},{"front":"Câu 3: Nguyên tắc pháp chế xã hội chủ nghĩa trong quản lý hành chính nhà nước đòi hỏi yêu cầu nào dưới đây?","back":"✅ Đáp án: A. Mọi hoạt động quản lý hành chính nhà nước phải được thực hiện phù hợp với Hiến pháp và pháp luật."},{"front":"Câu 4: Nội dung nào dưới đây phản ánh nguyên tắc tập trung dân chủ trong quản lý hành chính nhà nước?","back":"✅ Đáp án: D. Bảo đảm sự chỉ đạo tập trung trên cơ sở dân chủ đồng thời bảo đảm mở rộng dân chủ dưới sự lãnh đạo tập trung."},{"front":"Câu 5: Quy phạm pháp luật hành chính được hiểu là gì?","back":"✅ Đáp án: A. Là quy tắc xử sự chung do Nhà nước ban hành nhằm điều chỉnh các quan hệ xã hội phát sinh trong quản lý hành chính nhà nước."},{"front":"Câu 6: Quan hệ pháp luật hành chính được hiểu là gì?","back":"✅ Đáp án: C. Quan hệ xã hội phát sinh trong lĩnh vực chấp hành và điều hành, được điều chỉnh bởi quy phạm pháp luật hành chính."},{"front":"Câu 7: Theo Luật Tổ chức Chính phủ năm 2025, Chính phủ làm việc theo chế độ nào sau đây?","back":"✅ Đáp án: B. Chính phủ làm việc theo chế độ tập thể, quyết định theo đa số."},{"front":"Câu 8: Quan hệ pháp luật hành chính có đặc điểm nào dưới đây?","back":"✅ Đáp án: B. Một bên tham gia quan hệ sử dụng quyền lực nhà nước trong hoạt động quản lý hành chính."},{"front":"Câu 9: Chủ thể của quan hệ pháp luật hành chính có thể là chủ thể nào dưới đây?","back":"✅ Đáp án: A. Cơ quan hành chính nhà nước, cán bộ, công chức, tổ chức và cá nhân tham gia quan hệ pháp luật hành chính."},{"front":"Câu 10: Nguyên tắc bình đẳng giữa các dân tộc trong quản lý hành chính nhà nước thể hiện ở nội dung nào dưới đây?","back":"✅ Đáp án: A. Nhà nước bảo đảm quyền và nghĩa vụ ngang nhau của các dân tộc trong hoạt động quản lý hành chính nhà nước."},{"front":"Câu 11: Theo Luật Tổ chức Chính phủ năm 2025, Chính phủ thực hiện nhiệm vụ, quyền hạn của mình theo các căn cứ pháp lý nào sau đây?","back":"✅ Đáp án: D. Chính phủ thực hiện các nhiệm vụ, quyền hạn theo quy định của Hiến pháp, luật, nghị quyết của Quốc hội, pháp lệnh, nghị quyết của Ủy ban Thường vụ Quốc hội."},{"front":"Câu 12: UBND xã X ban hành quyết định thu hồi đất của hộ gia đình bà B để thực hiện dự án xây dựng khu đô thị. Bà B cho rằng quyết định thu hồi đất trái pháp luật vì chưa được công khai phương án bồi thường và chưa tổ chức đối thoại theo quy định. Theo pháp luật hiện hành, bà B có quyền nào sau đây?","back":"✅ Đáp án: B. Bà B có quyền khiếu nại quyết định hành chính hoặc khởi kiện vụ án hành chính theo quy định pháp luật."},{"front":"Câu 13: Ngày 01/3/2025, anh D nhận được quyết định xử phạt vi phạm hành chính. Đến ngày 30/11/2025, anh D mới nộp đơn khiếu nại mà không chứng minh được có sự kiện bất khả kháng hoặc trở ngại khách quan. Theo quy định pháp luật hiện hành:","back":"✅ Đáp án: C. Anh D đã hết thời hiệu khiếu nại theo quy định của Luật Khiếu nại."},{"front":"Câu 14: Quyết định hành chính nhà nước khi được ban hành phải bảo đảm yêu cầu nào dưới đây?","back":"✅ Đáp án: B. Phải bảo đảm tính hợp pháp và tính hợp lý về nội dung, hình thức và thủ tục ban hành quyết định."},{"front":"Câu 15: Quyết định hành chính cá biệt có đặc điểm nào dưới đây?","back":"✅ Đáp án: C. Được áp dụng một lần đối với một hoặc một số đối tượng cụ thể trong hoạt động quản lý hành chính nhà nước."},{"front":"Câu 16: Ông C là công chức địa chính cấp xã. Trong quá trình giải quyết hồ sơ cấp giấy chứng nhận quyền sử dụng đất, ông C cố tình gây khó khăn cho người dân nhằm nhằm gợi ý đưa tiền để được giải quyết nhanh. Hành vi của ông C vi phạm nguyên tắc nào khi thi hành công vụ?","back":"✅ Đáp án: B. Tuân thủ pháp luật, bảo đảm liêm chính, khách quan và đạo đức công vụ."},{"front":"Câu 17: Theo Luật Tổ chức Chính phủ năm 2025, Bộ trưởng có thẩm quyền ban hành loại văn bản nào sau đây?","back":"✅ Đáp án: B. Thông tư để hướng dẫn thực hiện văn bản của cơ quan nhà nước cấp trên theo thẩm quyền."},{"front":"Câu 18: Theo Luật Tổ chức chính quyền địa phương năm 2025, Ủy ban nhân dân chịu trách nhiệm trước cơ quan nào sau đây?","back":"✅ Đáp án: B. Hội đồng nhân dân cùng cấp và cơ quan hành chính nhà nước cấp trên theo quy định của pháp luật."},{"front":"Câu 19: Theo Luật Tổ chức chính quyền địa phương năm 2025, Ủy ban nhân dân tỉnh có nhiệm vụ, quyền hạn nào sau đây?","back":"✅ Đáp án: C. Tổ chức thi hành Hiến pháp, pháp luật, văn bản của cơ quan nhà nước cấp trên và nghị quyết của Hội đồng nhân dân cùng cấp."},{"front":"Câu 20: Quy phạm pháp luật hành chính thường được cấu thành từ những bộ phận nào dưới đây?","back":"✅ Đáp án: A. Giả định, quy định và chế tài nhằm xác định điều kiện áp dụng, cách xử sự và hậu quả pháp lý đối với chủ thể có liên quan."},{"front":"Câu 21: Quan hệ pháp luật hành chính phát sinh khi có những điều kiện nào sau đây?","back":"✅ Đáp án: A. Có quy phạm pháp luật hành chính, có chủ thể tham gia quan hệ pháp luật hành chính và có sự kiện pháp lý phát sinh."},{"front":"Câu 22: Quy phạm pháp luật hành chính được thực hiện thông qua những hình thức nào dưới đây?","back":"✅ Đáp án: A. Tuân thủ pháp luật, chấp hành pháp luật, sử dụng pháp luật và áp dụng pháp luật."},{"front":"Câu 23: Cơ quan hành chính nhà nước cao nhất là cơ quan nào?","back":"✅ Đáp án: B. Chính phủ của nước Cộng hòa xã hội chủ nghĩa Việt Nam."},{"front":"Câu 24: Cơ quan hành chính nhà nước ở địa phương là cơ quan nào?","back":"✅ Đáp án: B. Ủy ban nhân dân các cấp thực hiện chức năng quản lý hành chính nhà nước tại địa phương."},{"front":"Câu 25: Bộ và cơ quan ngang bộ là cơ quan nào dưới đây?","back":"✅ Đáp án: C. Cơ quan thuộc Chính phủ thực hiện chức năng quản lý nhà nước về ngành, lĩnh vực và dịch vụ công thuộc phạm vi quản lý nhà nước trong cả nước."},{"front":"Câu 26: Cơ quan chuyên môn thuộc Ủy ban nhân dân được tổ chức nhằm thực hiện chức năng nhiệm vụ nào dưới đây?","back":"✅ Đáp án: B. Thực hiện chức năng tham mưu, giúp Ủy ban nhân dân quản lý nhà nước về ngành, lĩnh vực ở địa phương."},{"front":"Câu 27: Khi thực hiện cơ chế một cửa, một dấu. một cửa liên thông cần đáp ứng nguyên tắc nào sau đây?","back":"✅ Đáp án: C. Lấy sự hài lòng của tổ chức, cá nhân về chất lượng giải quyết thủ tục hành chính làm thước đo chất lượng phục vụ của cơ quan hành chính nhà nước."},{"front":"Câu 28: Theo quy định của pháp luật Việt Nam, người nước ngoài và người không quốc tịch cư trú tại Việt Nam có nghĩa vụ nào sau đây?","back":"✅ Đáp án: A. Tuân thủ Hiến pháp và pháp luật Việt Nam trong thời gian cư trú trên lãnh thổ Việt Nam."},{"front":"Câu 29: Bộ phận Một cửa có trách nhiệm nào sau đây?","back":"✅ Đáp án: C. Tiếp nhận, số hóa, chuyển xử lý và trả kết quả giải quyết thủ tục hành chính theo quy định pháp luật."},{"front":"Câu 30: Việc số hóa hồ sơ, kết quả giải quyết thủ tục hành chính nhằm mục đích nào sau đây?","back":"✅ Đáp án: D. Tái sử dụng dữ liệu, giảm giấy tờ và nâng cao hiệu quả giải quyết thủ tục hành chính điện tử."},{"front":"Câu 31: Cơ quan có thẩm quyền không được yêu cầu tổ chức, cá nhân thực hiện nội dung nào dưới đây?","back":"✅ Đáp án: C. Cung cấp lại thông tin, dữ liệu đã có trong cơ sở dữ liệu quốc gia hoặc cơ sở dữ liệu chuyên ngành."},{"front":"Câu 32: Cơ chế một cửa liên thông được hiểu là gì?","back":"✅ Đáp án: B. Phương thức phối hợp giữa các cơ quan có thẩm quyền trong tiếp nhận, giải quyết và trả kết quả thủ tục hành chính cho tổ chức, cá nhân."},{"front":"Câu 33: Việc thực hiện thủ tục hành chính trên môi trường điện tử phải bảo đảm yêu cầu nào sau đây?","back":"✅ Đáp án: C. An toàn thông tin, bảo mật dữ liệu và xác thực điện tử theo quy định của pháp luật hiện hành."},{"front":"Câu 34: Theo quy định của Luật Xử lý vi phạm hành chính, vi phạm hành chính được hiểu là gì?","back":"✅ Đáp án: A. Hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật về quản lý nhà nước mà không phải là tội phạm."},{"front":"Câu 35: Nguyên tắc xử lý vi phạm hành chính được quy định như thế nào?","back":"✅ Đáp án: B. Việc xử lý vi phạm hành chính phải bảo đảm công bằng, công khai, khách quan và đúng quy định pháp luật."},{"front":"Câu 36: Hình thức xử phạt chính bao gồm những hình thức nào dưới đây?","back":"✅ Đáp án: B. Cảnh cáo, phạt tiền và trục xuất theo quy định của Luật Xử lý vi phạm hành chính."},{"front":"Câu 37: Bà M là giáo viên trường trung học phổ thông công lập A, được tuyển dụng theo chế độ hợp đồng làm việc và hưởng lương từ quỹ lương của trường. Theo pháp luật hiện hành, bà M là:","back":"✅ Đáp án: D. Người lao động theo chế độ hợp đồng lao động."},{"front":"Câu 38: Theo quy định của Luật Xử lý vi phạm hành chính, biện pháp khắc phục hậu quả bao gồm nội dung nào dưới đây?","back":"✅ Đáp án: A. Buộc khôi phục lại tình trạng ban đầu, buộc tháo dỡ công trình vi phạm và buộc nộp lại số lợi bất hợp pháp có được do vi phạm hành chính."},{"front":"Câu 39: Theo quy định của pháp luật hiện hành, một hành vi vi phạm hành chính bị xử phạt như thế nào?","back":"✅ Đáp án: A. Một hành vi vi phạm hành chính chỉ bị xử phạt một lần."},{"front":"Câu 40: Theo quy định của Luật Xử lý vi phạm hành chính hiện hành, biên bản vi phạm hành chính phải có nội dung nào sau đây?","back":"✅ Đáp án: B. Thời gian, địa điểm lập biên bản và mô tả hành vi vi phạm hành chính."},{"front":"Câu 41: Theo Luật Xử lý vi phạm hành chính, tạm giữ tang vật, phương tiện vi phạm hành chính được áp dụng nhằm mục đích nào sau đây?","back":"✅ Đáp án: A. Để xác định hành vi vi phạm; làm rõ tình tiết trong vụ việc; hoặc để thi hành quyết định xử phạt"},{"front":"Câu 42: Theo quy định của Luật Xử lý vi phạm hành chính hiện hành, đối tượng có thể bị áp dụng biện pháp giáo dục tại xã, phường:","back":"✅ Đáp án: A. Người từ đủ 12 tuổi đến dưới 18 tuổi thuộc trường hợp áp dụng biện pháp giáo dục tại xã, phường theo quy định của Luật Xử lý vi phạm hành chính."},{"front":"Câu 43: Theo quy định pháp luật hiện hành, cá nhân, tổ chức bị xử phạt vi phạm hành chính có quyền:","back":"✅ Đáp án: B. Khiếu nại, khởi kiện đối với quyết định xử phạt vi phạm hành chính theo quy định pháp luật."},{"front":"Câu 44: Theo Luật Xử lý vi phạm hành chính, trường hợp nào sau đây không xử phạt vi phạm hành chính?","back":"✅ Đáp án: A. Cá nhân thực hiện hành vi vi phạm hành chính trong tình thế cấp thiết để tránh nguy cơ gây thiệt hại lớn hơn cho lợi ích được pháp luật bảo vệ."},{"front":"Câu 45: Theo quy định pháp luật hiện hành, thời hạn nộp tiền phạt vi phạm hành chính là bao lâu?","back":"✅ Đáp án: B. Trong thời hạn mười ngày kể từ ngày nhận được quyết định xử phạt vi phạm hành chính trừ trường hợp quyết định xử phạt ghi thời hạn dài hơn."},{"front":"Câu 46: Theo quy định pháp luật hiện hành, tang vật vi phạm hành chính bị tịch thu thuộc:","back":"✅ Đáp án: B. Sở hữu nhà nước và được xử lý theo quy định của pháp luật về quản lý tài sản công."},{"front":"Câu 47: Theo Luật Xử lý vi phạm hành chính, biện pháp ngăn chặn và bảo đảm xử lý vi phạm hành chính gồm:","back":"✅ Đáp án: A. Tạm giữ người, tang vật, phương tiện và khám phương tiện vận tải theo thủ tục hành chính."},{"front":"Câu 48: Theo quy định pháp luật hiện hành, việc xử phạt vi phạm hành chính phải căn cứ vào:","back":"✅ Đáp án: B. Tính chất, mức độ, hậu quả vi phạm và đối tượng thực hiện hành vi vi phạm hành chính."},{"front":"Câu 49: Theo quy định của Luật Xử lý vi phạm hành chính hiện hành, trường hợp nào sau đây được xác định là tình tiết giảm nhẹ?","back":"✅ Đáp án: C. Tự nguyện khai báo, thành thật hối lỗi và tích cực giúp đỡ cơ quan chức năng xử lý vi phạm."},{"front":"Câu 50: Theo Luật Xử lý vi phạm hành chính, tổ chức vi phạm hành chính bị phạt tiền:","back":"✅ Đáp án: B. Với mức tiền phạt gấp hai lần mức tiền phạt áp dụng đối với cá nhân cùng thực hiện hành vi."},{"front":"Câu 51: Theo quy định pháp luật hiện hành, thời hạn tạm giữ tang vật, phương tiện vi phạm hành chính là:","back":"✅ Đáp án: A. Không quá bảy ngày kể từ ngày tạm giữ, trừ trường hợp pháp luật có quy định khác."},{"front":"Câu 52: Trong quá trình kiểm tra cơ sở kinh doanh, đoàn kiểm tra phát hiện bà B đang buôn bán hàng hóa nhập lậu. Do cần xác minh tình tiết liên quan đến tang vật vi phạm, người có thẩm quyền quyết định tạm giữ số hàng hóa này. Việc tạm giữ tang vật trong trường hợp trên nhằm:","back":"✅ Đáp án: B. Bảo đảm xác minh tình tiết và xử lý vi phạm hành chính."},{"front":"Câu 53: Theo Luật Cán bộ, công chức năm 2025, cán bộ là:","back":"✅ Đáp án: B. Công dân Việt Nam được bầu cử, phê chuẩn, bổ nhiệm giữ chức vụ, chức danh theo nhiệm kỳ trong cơ quan của Đảng, Nhà nước và tổ chức chính trị - xã hội."},{"front":"Câu 54: Theo Luật Cán bộ, công chức năm 2025, công chức là:","back":"✅ Đáp án: A. Công dân Việt Nam được tuyển dụng vào vị trí việc làm trong cơ quan của Đảng, Nhà nước, tổ chức chính trị - xã hội và hưởng lương từ ngân sách nhà nước."},{"front":"Câu 55: Theo Luật Cán bộ, công chức năm 2025, một trong các nguyên tắc trong thi hành công vụ là gì?","back":"✅ Đáp án: A. Bảo vệ lợi ích của Nhà nước, quyền, lợi ích hợp pháp của tổ chức, công dân."},{"front":"Câu 56: Theo Luật Cán bộ, công chức năm 2025, cán bộ, công chức có quyền nào sau đây?","back":"✅ Đáp án: D. Được cung cấp thông tin, dữ liệu liên quan đến nhiệm vụ, quyền hạn được giao."},{"front":"Câu 57: Theo Luật Cán bộ, công chức năm 2025, việc tuyển dụng công chức phải căn cứ vào:","back":"✅ Đáp án: A. Nhu cầu nhiệm vụ, vị trí việc làm và chỉ tiêu biên chế theo quy định của pháp luật hiện hành."},{"front":"Câu 58: Theo Luật Cán bộ, công chức năm 2025, hình thức kỷ luật đối với công chức không giữ chức vụ lãnh đạo, quản lý gồm:","back":"✅ Đáp án: A. Khiển trách, cảnh cáo, hạ bậc lương, buộc thôi việc theo quy định của pháp luật hiện hành."},{"front":"Câu 59: Theo Luật Viên chức năm 2025, viên chức là:","back":"✅ Đáp án: A. Công dân Việt Nam được tuyển dụng theo vị trí việc làm, làm việc tại đơn vị sự nghiệp công lập theo chế độ hợp đồng làm việc và hưởng lương từ quỹ lương của đơn vị sự nghiệp công lập theo quy định pháp luật."},{"front":"Câu 60: Theo Luật Viên chức năm 2025, tuyển dụng viên chức phải căn cứ vào:","back":"✅ Đáp án: A. Nhu cầu công việc, vị trí việc làm, tiêu chuẩn chức danh nghề nghiệp và quỹ tiền lương của đơn vị sự nghiệp công lập."},{"front":"Câu 61: Theo quy định của pháp luật hiện hành, điểm khác nhau cơ bản giữa cán bộ và công chức là:","back":"✅ Đáp án: A. Cán bộ được bầu cử, phê chuẩn hoặc bổ nhiệm theo nhiệm kỳ; công chức được tuyển dụng, bổ nhiệm vào ngạch, chức vụ, chức danh theo quy định pháp luật."},{"front":"Câu 62: Theo quy định pháp luật hiện hành, viên chức khác công chức ở điểm nào sau đây?","back":"✅ Đáp án: B. Viên chức làm việc theo chế độ hợp đồng làm việc tại đơn vị sự nghiệp công lập, còn công chức được tuyển dụng vào cơ quan của Đảng, Nhà nước, tổ chức chính trị - xã hội."},{"front":"Câu 63: Theo quy định của pháp luật hiện hành, chủ thể nào sau đây làm việc theo chế độ hợp đồng làm việc?","back":"✅ Đáp án: C. Viên chức được tuyển dụng vào đơn vị sự nghiệp công lập theo quy định của pháp luật về viên chức."},{"front":"Câu 64: Theo Luật Khiếu nại, khiếu nại được hiểu là:","back":"✅ Đáp án: B. Công dân, cơ quan, tổ chức hoặc cán bộ, công chức theo thủ tục đề nghị cơ quan, tổ chức, cá nhân có thẩm quyền xem xét lại quyết định hành chính, hành vi hành chính của cơ quan hành chính nhà nước, của người có thẩm quyền trong cơ quan hành chính nhà nước hoặc quyết định kỷ luật cán bộ, công chức khi có căn cứ cho rằng quyết định hoặc hành vi đó là trái pháp luật, xâm phạm quyền, lợi ích hợp pháp của mình."},{"front":"Câu 65: Theo quy định của Luật Khiếu nại, người khiếu nại có quyền nào sau đây?","back":"✅ Đáp án: B. Khiếu nại, rút khiếu nại và cung cấp chứng cứ liên quan đến nội dung khiếu nại theo quy định pháp luật."},{"front":"Câu 66: Theo Luật Khiếu nại, cơ quan giải quyết khiếu nại có trách nhiệm nào sau đây?","back":"✅ Đáp án: A. Thụ lý, xác minh, đối thoại và ban hành quyết định giải quyết khiếu nại theo quy định pháp luật."},{"front":"Câu 67: Theo quy định pháp luật hiện hành, thời hiệu khiếu nại là bao nhiêu ngày?","back":"✅ Đáp án: A. Chín mươi ngày kể từ ngày người khiếu nại nhận được hoặc biết được quyết định hành chính, hành vi hành chính."},{"front":"Câu 68: Theo Luật Khiếu nại, việc giải quyết khiếu nại phải bảo đảm nguyên tắc nào sau đây?","back":"✅ Đáp án: B. Khách quan, công khai, dân chủ và đúng pháp luật trong quá trình giải quyết khiếu nại hành chính."},{"front":"Câu 69: Theo quy định của Luật Khiếu nại hiện hành, người khiếu nại có thể thực hiện việc khiếu nại thông qua chủ thể nào sau đây?","back":"✅ Đáp án: A. Người đại diện theo pháp luật hoặc người được ủy quyền hợp pháp."},{"front":"Câu 70: Theo Luật Khiếu nại, đối thoại trong giải quyết khiếu nại được thực hiện nhằm:","back":"✅ Đáp án: B. Làm rõ nội dung khiếu nại, yêu cầu của người khiếu nại và hướng giải quyết vụ việc khiếu nại."},{"front":"Câu 71: Ông M thực hiện hành vi vi phạm hành chính vào ngày 01/3/2024 nhưng đến ngày 20/4/2024 cơ quan có thẩm quyền mới phát hiện hành vi vi phạm này. Theo quy định của Luật Xử lý vi phạm hành chính, thời hiệu xử phạt vi phạm hành chính trong trường hợp thông thường được tính từ thời điểm nào?","back":"✅ Đáp án: C. Từ thời điểm hành vi vi phạm hành chính được thực hiện."},{"front":"Câu 72: Theo Luật Tố tụng hành chính, hành vi hành chính được hiểu là:","back":"✅ Đáp án: B. Hành vi của cơ quan, tổ chức hoặc người có thẩm quyền thực hiện hoặc không thực hiện nhiệm vụ, công vụ theo quy định pháp luật."},{"front":"Câu 73: Theo Luật Tố tụng hành chính, đối tượng giải quyết vụ án hành chính bao gồm:","back":"✅ Đáp án: A. Quyết định hành chính, hành vi hành chính; quyết định kỷ luật buộc thôi việc đối với công chức; quyết định giải quyết khiếu nại về quyết định xử lý vụ việc cạnh tranh."},{"front":"Câu 74: Theo Luật Tố tụng hành chính, người khởi kiện là:","back":"✅ Đáp án: A. Cá nhân, cơ quan, tổ chức khởi kiện vụ án hành chính để yêu cầu Tòa án bảo vệ quyền, lợi ích hợp pháp của mình."},{"front":"Câu 75: Theo Luật Tố tụng hành chính, chủ thể nào sau đây là người bị kiện trong vụ án hành chính?","back":"✅ Đáp án: B. Cơ quan, tổ chức hoặc cá nhân có quyết định hành chính, hành vi hành chính hoặc quyết định kỷ luật buộc thôi việc bị khởi kiện."},{"front":"Câu 76: Theo Luật Tố tụng hành chính, thời hiệu khởi kiện vụ án hành chính là bao lâu kể từ ngày người khởi kiện nhận được hoặc biết được quyết định hành chính, hành vi hành chính, quyết định kỷ luật buộc thôi việc hoặc quyết định giải quyết khiếu nại về quyết định xử lý vụ việc cạnh tranh?","back":"✅ Đáp án: B. 01 năm."},{"front":"Câu 77: Theo Luật Tố tụng hành chính, Tòa án xét xử vụ án hành chính phải bảo đảm nguyên tắc nào sau đây?","back":"✅ Đáp án: B. Thẩm phán và Hội thẩm xét xử độc lập và chỉ tuân theo pháp luật trong quá trình giải quyết vụ án."},{"front":"Câu 78: Theo Luật Tố tụng hành chính, đương sự trong vụ án hành chính gồm:","back":"✅ Đáp án: A. Người khởi kiện, người bị kiện và người có quyền lợi, nghĩa vụ liên quan trong vụ án hành chính."},{"front":"Câu 79: Theo Luật Tố tụng hành chính, chứng cứ trong vụ án hành chính được hiểu là những tài liệu nào?","back":"✅ Đáp án: B. Những gì có thật được đương sự, cơ quan, tổ chức, cá nhân giao nộp hoặc do Tòa án thu thập theo trình tự, thủ tục luật định và được dùng làm căn cứ để xác định tình tiết khách quan của vụ án."},{"front":"Câu 80: Theo Luật Tố tụng hành chính, việc xét xử sơ thẩm vụ án hành chính được tiến hành:","back":"✅ Đáp án: A. Công khai, trừ trường hợp cần giữ bí mật nhà nước, thuần phong mỹ tục hoặc bảo vệ người chưa thành niên."},{"front":"Câu 81: Theo Luật Tố tụng hành chính, Hội đồng xét xử sơ thẩm vụ án hành chính gồm:","back":"✅ Đáp án: C. Một Thẩm phán và hai Hội thẩm nhân dân, trừ trường hợp xét xử theo thủ tục rút gọn."},{"front":"Câu 82: Theo quy định của Luật Tố tụng hành chính, Tòa án trả lại đơn khởi kiện trong trường hợp nào sau đây?","back":"✅ Đáp án: A. Người khởi kiện không có quyền khởi kiện theo quy định của Luật Tố tụng hành chính hiện hành."},{"front":"Câu 83: Theo quy định của Luật Tố tụng hành chính hiện hành, đối thoại trong tố tụng hành chính nhằm:","back":"✅ Đáp án: A. Tạo điều kiện để đương sự thống nhất hướng giải quyết vụ án hành chính theo quy định pháp luật."},{"front":"Câu 84: Theo Luật Tố tụng hành chính, Viện kiểm sát nhân dân tham gia tố tụng hành chính nhằm:","back":"✅ Đáp án: A. Kiểm sát việc tuân theo pháp luật trong quá trình giải quyết vụ án hành chính của Tòa án."},{"front":"Câu 85: Theo quy định của Luật Tố tụng hành chính hiện hành, bản án sơ thẩm chưa có hiệu lực pháp luật khi:","back":"✅ Đáp án: B. Bị kháng cáo hoặc kháng nghị trong thời hạn luật định."},{"front":"Câu 86: Theo quy định của Luật Tố tụng hành chính hiện hành, người bảo vệ quyền và lợi ích hợp pháp của đương sự có thể là:","back":"✅ Đáp án: C. Luật sư hoặc người khác theo quy định của pháp luật tham gia tố tụng để bảo vệ đương sự."},{"front":"Câu 87: Theo Luật Tố tụng hành chính, người khởi kiện có quyền rút đơn khởi kiện vào thời điểm nào?","back":"✅ Đáp án: A. Trước khi Tòa án ra bản án hoặc quyết định giải quyết vụ án hành chính theo quy định pháp luật."},{"front":"Câu 88: Theo Luật Tố tụng hành chính, kháng cáo được hiểu là gì?","back":"✅ Đáp án: B. Là quyền của đương sự hoặc người đại diện hợp pháp yêu cầu Tòa án cấp trên trực tiếp xét xử lại bản án, quyết định sơ thẩm chưa có hiệu lực pháp luật."},{"front":"Câu 89: Theo Luật Tố tụng hành chính, người làm chứng có nghĩa vụ nào sau đây?","back":"✅ Đáp án: B. Khai báo trung thực những tình tiết mà mình biết liên quan đến vụ án hành chính được giải quyết."},{"front":"Câu 90: Theo Luật Tố tụng hành chính, Tòa án quyết định tạm đình chỉ giải quyết vụ án hành chính khi:","back":"✅ Đáp án: D. Có căn cứ theo quy định của pháp luật làm cho việc giải quyết vụ án chưa thể tiếp tục và thuộc trường hợp phải tạm đình chỉ giải quyết vụ án."},{"front":"Câu 91: Theo Luật Tố tụng hành chính, bản án, quyết định của Tòa án đã có hiệu lực pháp luật phải được:","back":"✅ Đáp án: A. Cơ quan, tổ chức, cá nhân có liên quan nghiêm chỉnh chấp hành theo quy định của pháp luật."},{"front":"Câu 92: Theo Luật Tố tụng hành chính, người tiến hành tố tụng gồm:","back":"✅ Đáp án: C. Thẩm phán, Hội thẩm, Thư ký Tòa án và Kiểm sát viên theo quy định của pháp luật hiện hành."},{"front":"Câu 93: Theo quy định của Luật Tố tụng hành chính hiện hành, Tòa án cấp phúc thẩm có quyền nào sau đây?","back":"✅ Đáp án: B. Giữ nguyên, sửa đổi hoặc hủy bản án sơ thẩm nhưng không được đình chỉ giải quyết vụ án ở giai đoạn phúc thẩm."},{"front":"Câu 94: Theo quy định của Luật Tố tụng hành chính hiện hành, người bị kiện có nghĩa vụ:","back":"✅ Đáp án: D. Cung cấp tài liệu, chứng cứ và tham gia tố tụng theo yêu cầu của Tòa án có thẩm quyền."},{"front":"Câu 95: Theo quy định của Luật Tố tụng hành chính hiện hành, đương sự có quyền đề nghị thay đổi người tiến hành tố tụng khi:","back":"✅ Đáp án: B. Có căn cứ cho rằng người đó có thể không vô tư, khách quan trong khi thực hiện nhiệm vụ tố tụng."},{"front":"Câu 96: Theo quy định của Luật Tố tụng hành chính hiện hành, nhiệm vụ của Luật Tố tụng hành chính là:","back":"✅ Đáp án: C. Bảo vệ công lý, quyền con người, quyền công dân, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân."},{"front":"Câu 97: Tính hợp pháp của quyết định hành chính được hiểu như thế nào?","back":"✅ Đáp án: B. Quyết định hành chính phải được ban hành đúng thẩm quyền, trình tự, thủ tục và phù hợp quy định pháp luật."},{"front":"Câu 98: Ông H xây dựng công trình không có giấy phép xây dựng theo quy định và bị xử phạt vi phạm hành chính, đồng thời bị áp dụng biện pháp khắc phục hậu quả là buộc tháo dỡ công trình vi phạm. Hết thời hạn thi hành quyết định xử phạt, ông H vẫn không tự nguyện chấp hành nên Chủ tịch UBND xã ban hành quyết định cưỡng chế tháo dỡ công trình. Biện pháp cưỡng chế trong trường hợp này nhằm:","back":"✅ Đáp án: B. Buộc cá nhân vi phạm thực hiện biện pháp khắc phục hậu quả."},{"front":"Câu 99: Quyết định hành chính không bảo đảm tính hợp pháp khi:","back":"✅ Đáp án: C. Quyết định được ban hành bởi chủ thể không có thẩm quyền hoặc vượt quá phạm vi thẩm quyền theo quy định của pháp luật."},{"front":"Câu 100: Quyết định hành chính không bảo đảm tính hợp lý khi:","back":"✅ Đáp án: A. Nội dung quyết định phù hợp quy định pháp luật nhưng không phù hợp với điều kiện thực tế."}]};
 
 // ===== 2. ID GENERATION =====
 const IdGen = {
@@ -90,9 +84,7 @@ const Store = {
       settings: {
         theme: 'light',
         newCardsPerDay: 20,
-        reviewsPerDay: 100,
-        geminiApiKey: '',
-        nvidiaApiKey: ''
+        reviewsPerDay: 100
       }
     };
     this.save(defaultState);
@@ -353,318 +345,7 @@ const SM2 = {
   }
 };
 
-// ===== 5. AI UTILITIES =====
-
-/** Process uploaded files (TXT, PDF, DOCX) and extract text */
-const FileProcessor = {
-  async extractText(file) {
-    const ext = file.name.split('.').pop().toLowerCase();
-    if (ext === 'txt') {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.onerror = () => reject(new Error('Failed to read TXT file'));
-        reader.readAsText(file);
-      });
-    }
-    if (ext === 'pdf') {
-      return this._extractPDF(file);
-    }
-    if (ext === 'docx') {
-      return this._extractDOCX(file);
-    }
-    throw new Error('Unsupported file type: .' + ext + '. Please upload a TXT, PDF, or DOCX file.');
-  },
-
-  async _extractPDF(file) {
-    await this._loadPDFJS();
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    let fullText = '';
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      const pageText = content.items.map(item => item.str).join(' ');
-      fullText += pageText + '\n';
-    }
-    return fullText.trim();
-  },
-
-  async _extractDOCX(file) {
-    await this._loadMammoth();
-    const arrayBuffer = await file.arrayBuffer();
-    const result = await mammoth.extractRawText({ arrayBuffer });
-    return result.value.trim();
-  },
-
-  _loadPDFJS() {
-    if (window.pdfjsLib) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-      script.onload = () => {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        resolve();
-      };
-      script.onerror = () => reject(new Error('Failed to load PDF parser'));
-      document.head.appendChild(script);
-    });
-  },
-
-  _loadMammoth() {
-    if (window.mammoth) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js';
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error('Failed to load DOCX parser'));
-      document.head.appendChild(script);
-    });
-  }
-};
-
-/** Generate flashcards using Gemini API (with Nvidia fallback via CORS proxy) */
-const AIGenerator = {
-  // Gemini supports CORS from browsers when using API key in query string
-  GEMINI_URL: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
-
-  // Nvidia NIM does NOT support CORS from browsers — we use a public CORS proxy
-  NVIDIA_URL: 'https://integrate.api.nvidia.com/v1/chat/completions',
-  CORS_PROXY: 'https://api.allorigins.win/raw?url=',
-
-  async generate(fileText, userDescription, geminiKey, nvidiaKey) {
-    const prompt = this._buildPrompt(fileText, userDescription);
-
-    // Try Gemini first
-    if (geminiKey) {
-      try {
-        return await this._callGemini(prompt, geminiKey);
-      } catch (e) {
-        console.error('Gemini attempt failed:', e.message);
-        // Try Nvidia fallback
-        if (nvidiaKey) {
-          try {
-            return await this._callNvidiaProxy(prompt, nvidiaKey);
-          } catch (e2) {
-            console.error('Nvidia attempt also failed:', e2.message);
-            throw new Error(
-              'Both APIs failed.\n\n' +
-              'Gemini: ' + e.message + '\n' +
-              'Nvidia: ' + e2.message + '\n\n' +
-              'Troubleshooting:\n' +
-              '• Check your API key in Settings\n' +
-              '• Gemini keys start with "AIza" — get one at aistudio.google.com\n' +
-              '• Disable ad blockers for this site\n' +
-              '• Check your internet connection'
-            );
-          }
-        }
-        throw new Error(
-          'Gemini API error: ' + e.message + '\n\n' +
-          'Troubleshooting:\n' +
-          '• Make sure your key starts with "AIza"\n' +
-          '• Get a free key: aistudio.google.com/app/apikey\n' +
-          '• Disable ad blockers for this site\n' +
-          '• Add a Nvidia key in Settings as fallback'
-        );
-      }
-    }
-
-    // No Gemini key, try Nvidia via proxy
-    if (nvidiaKey) {
-      try {
-        return await this._callNvidiaProxy(prompt, nvidiaKey);
-      } catch (e) {
-        console.error('Nvidia attempt failed:', e.message);
-        throw new Error(
-          'Nvidia API error: ' + e.message + '\n\n' +
-          'Troubleshooting:\n' +
-          '• Check your Nvidia API key\n' +
-          '• Add a Gemini key as primary (recommended)\n' +
-          '• Get a free Gemini key: aistudio.google.com/app/apikey'
-        );
-      }
-    }
-
-    throw new Error('No API key configured. Please add a Gemini or Nvidia API key in Settings.');
-  },
-
-  _buildPrompt(fileText, userDescription) {
-    const maxChars = 30000;
-    const truncated = fileText.length > maxChars
-      ? fileText.substring(0, maxChars) + '\n[...content truncated due to length...]'
-      : fileText;
-
-    return `You are a professional flashcard creator for students. Your task is to create high-quality study flashcards from the provided content.
-
-IMPORTANT RULES:
-- Create 10-20 flashcards covering the most important concepts, terms, and facts
-- Each flashcard MUST have a clear question on the front and a concise answer on the back
-- Questions should test understanding, not just memorization
-- Keep answers clear and to the point (2-5 sentences max)
-- If the content is in Vietnamese, write the flashcards in Vietnamese
-- If content is in English, write in English
-
-USER'S INSTRUCTIONS: ${userDescription || 'Extract the key concepts and create comprehensive study flashcards.'}
-
-SOURCE CONTENT:
-${truncated}
-
-Return ONLY a valid JSON object (no markdown, no code fences, no extra text) in this EXACT format:
-{
-  "deckName": "A descriptive name for this deck (max 60 chars)",
-  "deckDescription": "Brief description of what this deck covers (max 120 chars)",
-  "cards": [
-    {"front": "Question or term?", "back": "Answer or definition."}
-  ]
-}`;
-  },
-
-  async _callGemini(prompt, apiKey) {
-    // Validate API key format
-    const key = apiKey.trim();
-    if (!key.startsWith('AIza')) {
-      throw new Error(
-        'Invalid Gemini API key format. Gemini keys start with "AIza".\n' +
-        'Get a free key: aistudio.google.com/app/apikey'
-      );
-    }
-
-    try {
-      const response = await fetch(`${this.GEMINI_URL}?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
-        })
-      });
-
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        const msg = err.error?.message || `HTTP ${response.status}`;
-        if (response.status === 429 || response.status === 503) {
-          throw new Error('Gemini is overloaded (rate limited). Try again in a minute.');
-        }
-        if (response.status === 400) {
-          throw new Error('Gemini rejected the request: ' + msg + '\n\nYour API key may be invalid or expired.');
-        }
-        if (response.status === 403) {
-          throw new Error('Gemini API access denied: ' + msg + '\n\nCheck that your API key is valid and has the Generative Language API enabled.');
-        }
-        throw new Error('Gemini API error (HTTP ' + response.status + '): ' + msg);
-      }
-
-      const data = await response.json();
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Empty response from Gemini. The model may not be available. Try again.');
-      return this._parseResponse(text);
-    } catch (e) {
-      if (e.message.startsWith('Invalid') || e.message.startsWith('Gemini API error') ||
-          e.message.startsWith('Gemini is overloaded') || e.message.startsWith('Gemini rejected') ||
-          e.message.startsWith('Gemini API access') || e.message.startsWith('Empty response')) {
-        throw e; // Re-throw our own errors
-      }
-      // Network error (Failed to fetch, etc.)
-      throw new Error(
-        'Cannot reach Gemini API (' + e.message + ').\n\n' +
-        'Possible causes:\n' +
-        '• Ad blocker or firewall blocking Google APIs\n' +
-        '• No internet connection\n' +
-        '• Try disabling browser extensions for this site'
-      );
-    }
-  },
-
-  /** Call Nvidia via CORS proxy (their API blocks direct browser requests) */
-  async _callNvidiaProxy(prompt, apiKey) {
-    const key = apiKey.trim();
-
-    const body = JSON.stringify({
-      model: 'meta/llama-3.3-70b-instruct',
-      messages: [
-        { role: 'system', content: 'You are a flashcard generator. Always respond with valid JSON only, no markdown.' },
-        { role: 'user', content: prompt }
-      ],
-      temperature: 0.7,
-      max_tokens: 4096
-    });
-
-    try {
-      // Try direct call first (some Nvidia endpoints do support CORS)
-      const response = await fetch(this.NVIDIA_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + key
-        },
-        body: body
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        const text = data.choices?.[0]?.message?.content;
-        if (!text) throw new Error('Empty response from Nvidia');
-        return this._parseResponse(text);
-      }
-
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.message || err.error?.message || 'HTTP ' + response.status);
-    } catch (e) {
-      if (e.message && e.message.includes('Failed to fetch')) {
-        throw new Error(
-          'Nvidia API blocked by browser CORS policy.\n\n' +
-          'Nvidia does not allow direct browser requests.\n' +
-          'Please use a Gemini API key instead (free at aistudio.google.com).'
-        );
-      }
-      throw e;
-    }
-  },
-
-  _parseResponse(text) {
-    // Clean up the response - remove markdown code fences if present
-    let cleaned = text.trim();
-    // Remove markdown code fences
-    cleaned = cleaned.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?\s*```$/i, '');
-    // Find JSON object boundaries
-    const start = cleaned.indexOf('{');
-    const end = cleaned.lastIndexOf('}');
-    if (start === -1 || end === -1) {
-      throw new Error('AI response did not contain valid JSON. Please try again.');
-    }
-    cleaned = cleaned.substring(start, end + 1);
-
-    let data;
-    try {
-      data = JSON.parse(cleaned);
-    } catch (e) {
-      throw new Error('Failed to parse AI response. The AI may have returned malformed data. Please try again.');
-    }
-
-    // Validate the response structure
-    if (!data.deckName || typeof data.deckName !== 'string') {
-      throw new Error('AI did not generate a valid deck name. Please try again.');
-    }
-    if (!Array.isArray(data.cards) || data.cards.length === 0) {
-      throw new Error('AI did not generate any flashcards. Please try with more detailed content.');
-    }
-
-    // Validate each card
-    const validCards = data.cards.filter(c => c.front && c.back && typeof c.front === 'string' && typeof c.back === 'string');
-    if (validCards.length === 0) {
-      throw new Error('AI generated cards with invalid format. Please try again.');
-    }
-
-    return {
-      deckName: data.deckName.substring(0, 60),
-      deckDescription: (data.deckDescription || '').substring(0, 120),
-      cards: validCards
-    };
-  }
-};
-
-// ===== 6. STATE MANAGEMENT =====
+// ===== 5. STATE MANAGEMENT =====
 const State = {
   _data: null,
 
@@ -945,8 +626,6 @@ const State = {
         theme: 'light',
         newCardsPerDay: 20,
         reviewsPerDay: 100,
-        geminiApiKey: '',
-        nvidiaApiKey: ''
       }
     };
     this._persist();
@@ -954,7 +633,7 @@ const State = {
   }
 };
 
-// ===== 7. VIEWS — Render functions =====
+// ===== 6. VIEWS — Render functions =====
 
 const Views = {
   _escape(str) {
@@ -993,7 +672,11 @@ const Views = {
           <p>Create your first flashcard deck to get started.</p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
             <button class="btn btn-primary" data-action="create-deck">+ Create Your First Deck</button>
-            <button class="btn btn-success" data-action="ai-generate">🤖 Generate from File</button>
+            <div class="claude-placeholder">
+            <div class="claude-icon">🧠</div>
+            <h3>AI Flashcard Generation</h3>
+            <p>Coming soon — Powered by Claude</p>
+          </div>
           </div>
         </div>
       `;
@@ -1007,7 +690,11 @@ const Views = {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-primary" data-action="create-deck">+ New Deck</button>
-          <button class="btn btn-success" data-action="ai-generate">🤖 Generating file</button>
+          <div class="claude-placeholder">
+          <div class="claude-icon">🧠</div>
+          <h3>AI Flashcard Generation</h3>
+          <p>Coming soon — Powered by Claude</p>
+        </div>
         </div>
       </div>
       <div class="deck-grid">
@@ -1039,10 +726,6 @@ const Views = {
 
     html += '</div>';
     return html;
-  },
-
-  _deckImported(state) {
-    return state.decks.some(d => d.name === PRESET_DECK_NAME);
   },
 
   _getTotalDueText(state) {
@@ -1429,40 +1112,9 @@ const Views = {
         </div>
       </div>
 
-      <div class="settings-section">
-        <h3>🤖 AI Flashcard Generation</h3>
-        <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px;">
-          Enter your API keys to enable AI-powered flashcard generation from uploaded files.
-          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--accent);">Get a free Gemini API key →</a>
-        </p>
-        <div class="setting-row">
-          <div class="setting-label">
-            <strong>🔑 Gemini API Key (Recommended)</strong>
-            <span>Free, works instantly. Keys start with "AIza". Stored in your browser only.
-            <br><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.75rem;">Get key at aistudio.google.com →</a></span>
-          </div>
-          <div class="setting-control">
-            <input type="password" class="form-input" style="width:220px;"
-                   id="setting-gemini-key" value="${s.geminiApiKey || ''}"
-                   placeholder="AIza...">
-            <button class="btn btn-sm btn-primary" data-action="save-gemini-key" style="margin-top:6px;">💾 Save</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <div class="setting-label">
-            <strong>Nvidia API Key (Fallback)</strong>
-            <span>Optional backup. Note: Nvidia may block browser requests. Gemini is recommended.</span>
-          </div>
-          <div class="setting-control">
-            <input type="password" class="form-input" style="width:220px;"
-                   id="setting-nvidia-key" value="${s.nvidiaApiKey || ''}"
-                   placeholder="nvapi-...">
-            <button class="btn btn-sm btn-secondary" data-action="save-nvidia-key" style="margin-top:6px;">💾 Save</button>
-          </div>
-        </div>
-      </div>
+      
 
-      <div class="settings-section" style="border:2px solid var(--accent);background:var(--accent-light);">
+              <div class="settings-section" style="border:2px solid var(--accent);background:var(--accent-light);">
         <h3>💾 Data Management — Move Your Progress</h3>
         <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px;">
           Extract your data to a file, then import it on another device (phone, laptop, etc.) to continue exactly where you left off.
@@ -1508,93 +1160,12 @@ const Views = {
       </div>
 
       <div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.8rem;">
-        Flashcard Quiz App v${APP_VERSION} · Data stored in browser localStorage
+        Claude Flashlearning v${APP_VERSION} · Data stored in browser localStorage
       </div>
     `;
   },
 
-  /** Render the AI generation modal content */
-  renderAIGenerateModal(state) {
-    const hasGemini = !!(state.settings.geminiApiKey);
-    const hasNvidia = !!(state.settings.nvidiaApiKey);
-    const hasAnyKey = hasGemini || hasNvidia;
-    const statusCls = hasAnyKey ? 'status-ready' : 'status-missing';
-
-    return `
-      <div class="ai-modal">
-        <!-- Step 1: File Upload -->
-        <div class="ai-card">
-          <div class="ai-card-header">
-            <span class="ai-step-badge">1</span>
-            <div>
-              <strong>Upload Your File</strong>
-              <span style="font-size:0.8rem;color:var(--text-secondary);display:block;">TXT, PDF, or DOCX</span>
-            </div>
-          </div>
-          <div class="ai-upload-area" id="ai-drop-zone">
-            <div class="ai-upload-icon">📄</div>
-            <p style="font-weight:600;margin-bottom:4px;">Drag & drop your file here</p>
-            <p style="font-size:0.82rem;color:var(--text-secondary);">or click to browse · Max 10MB</p>
-            <input type="file" id="ai-file-input" accept=".txt,.pdf,.docx" style="display:none;">
-            <div id="ai-file-info" style="display:none;margin-top:12px;"></div>
-          </div>
-        </div>
-
-        <!-- Step 2: Instructions -->
-        <div class="ai-card">
-          <div class="ai-card-header">
-            <span class="ai-step-badge">2</span>
-            <div>
-              <strong>Describe What You Want</strong>
-              <span style="font-size:0.8rem;color:var(--text-secondary);display:block;">Tell the AI what kind of flashcards to create</span>
-            </div>
-          </div>
-          <textarea class="form-textarea" id="ai-description" rows="3"
-            placeholder="e.g. 'Create flashcards covering the key terms and definitions from this chapter' or 'Generate Q&amp;A pairs about the main arguments in this article'"></textarea>
-        </div>
-
-        <!-- Step 3: Generate -->
-        <div class="ai-card">
-          <div class="ai-card-header">
-            <span class="ai-step-badge">3</span>
-            <div>
-              <strong>Generate Flashcards</strong>
-              <span style="font-size:0.8rem;color:var(--text-secondary);display:block;">
-                ${hasAnyKey
-                  ? '✅ API key configured — ready to generate!'
-                  : '⚠️ No API key found. <a href="#settings" style="color:var(--accent);">Add one in Settings →</a>'}
-              </span>
-            </div>
-          </div>
-          <div style="text-align:center;">
-            <button class="btn btn-success btn-lg" data-action="ai-generate-start"
-              ${!hasAnyKey ? 'disabled' : ''}>
-              🪄 Generate Flashcards
-            </button>
-            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">
-              ${hasGemini ? 'Using Google Gemini' : hasNvidia ? 'Using Nvidia AI' : 'No API key — add one in Settings'}
-            </p>
-          </div>
-        </div>
-
-        <!-- Loading state -->
-        <div id="ai-loading" style="display:none;" class="ai-card ai-loading-card">
-          <div class="ai-spinner"></div>
-          <p>Generating your flashcards...</p>
-          <p style="font-size:0.8rem;color:var(--text-muted);">This may take 10–30 seconds</p>
-        </div>
-
-        <!-- Error state -->
-        <div id="ai-error" style="display:none;" class="ai-card ai-error-card"></div>
-
-        <!-- Results preview -->
-        <div id="ai-results" style="display:none;" class="ai-card ai-results-card"></div>
-      </div>
-    `;
-  }
-};
-
-// ===== 8. ROUTER AND EVENT HANDLERS =====
+  // ===== 7. ROUTER AND EVENT HANDLERS =====
 
 const Router = {
   init() {
@@ -1744,16 +1315,6 @@ const Router = {
         case 'toggle-theme': this._toggleTheme(); break;
         case 'toggle-theme-setting': this._toggleThemeFromSetting(btn); break;
 
-        // AI Generation
-        case 'ai-generate': this._showAIGenerateModal(); break;
-        case 'ai-generate-start': this._startAIGeneration(); break;
-        case 'ai-import-deck': this._importAIDeck(); break;
-        case 'ai-regenerate': this._startAIGeneration(); break;
-
-        // Settings
-        case 'save-gemini-key': this._saveApiKey('geminiApiKey', 'setting-gemini-key'); break;
-        case 'save-nvidia-key': this._saveApiKey('nvidiaApiKey', 'setting-nvidia-key'); break;
-
         // Modal
         case 'modal-close': this._closeModal(); break;
         case 'confirm-yes': this._handleConfirmYes(); break;
@@ -1763,7 +1324,6 @@ const Router = {
         case 'update-setting': this._updateNumberSetting(btn); break;
 
         // Import CSV confirm
-        case 'import-preset': this._handleImportPreset(); break;
         case 'import-csv-confirm': this._doImportCSV(btn); break;
       }
     });
@@ -2124,22 +1684,7 @@ const Router = {
     `);
   },
 
-  _handleImportPreset() {
-    const state = State.getState();
-    if (Views._deckImported(state)) {
-      this._showToast('✅ Deck này đã được import rồi!');
-      return;
-    }
-    const result = Store.importJSON(state, JSON.stringify(PRESET_DECK));
-    if (result.success) {
-      State._persist();
-      this._showToast('✅ Đã import 100 câu Luật Hành chính!');
-      Router.navigate();
-    } else {
-      this._showToast('Import lỗi: ' + result.error);
-    }
-  },
-
+  
   _doImportCSV(btn) {
     const deckId = btn.dataset.deckId;
     const fileInput = document.getElementById('csv-file-input');
@@ -2190,229 +1735,12 @@ const Router = {
     `);
   },
 
-  // ---- AI Generation ----
+  
+  
+  
+  };
 
-  _showAIGenerateModal() {
-    const state = State.getState();
-    const hasAnyKey = !!(state.settings.geminiApiKey || state.settings.nvidiaApiKey);
-
-    if (!hasAnyKey) {
-      this._openModal('🤖 AI Flashcard Generation', `
-        <div style="text-align:center;padding:20px 0;">
-          <div style="font-size:3rem;margin-bottom:12px;">🔑</div>
-          <h3 style="margin-bottom:8px;">API Key Required</h3>
-          <p style="color:var(--text-secondary);margin-bottom:16px;">
-            To use AI flashcard generation, you need to add a Gemini or Nvidia API key in Settings first.
-          </p>
-          <div style="display:flex;gap:8px;justify-content:center;">
-            <button class="btn btn-secondary" data-action="modal-close">Cancel</button>
-            <a href="#settings" class="btn btn-primary" data-action="modal-close">Go to Settings →</a>
-          </div>
-        </div>
-      `);
-      return;
-    }
-
-    this._openModal('🤖 Generate Flashcards from File', Views.renderAIGenerateModal(state));
-    this._currentGenFile = null;
-    this._currentGenText = null;
-
-    // Set up drag-and-drop for the upload area
-    setTimeout(() => {
-      const dropZone = document.getElementById('ai-drop-zone');
-      const fileInput = document.getElementById('ai-file-input');
-      if (!dropZone || !fileInput) return;
-
-      dropZone.addEventListener('click', () => fileInput.click());
-
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('dragover');
-      });
-
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('dragover');
-      });
-
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('dragover');
-        const file = e.dataTransfer.files[0];
-        if (file) this._handleAIFile(file);
-      });
-
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) this._handleAIFile(file);
-      });
-    }, 150);
-  },
-
-  async _handleAIFile(file) {
-    const validTypes = ['txt', 'pdf', 'docx'];
-    const ext = file.name.split('.').pop().toLowerCase();
-
-    if (!validTypes.includes(ext)) {
-      this._showToast('❌ Unsupported file type. Please upload TXT, PDF, or DOCX.');
-      return;
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      this._showToast('❌ File too large. Maximum size is 10MB.');
-      return;
-    }
-
-    const fileInfo = document.getElementById('ai-file-info');
-    const uploadArea = document.getElementById('ai-drop-zone');
-
-    // Update upload area UI
-    if (fileInfo) {
-      fileInfo.style.display = 'block';
-      fileInfo.innerHTML = `
-        <div class="file-ready">
-          ✅ <strong>${Views._escape(file.name)}</strong>
-          <span style="color:var(--text-secondary);font-weight:400;">
-            (${(file.size / 1024).toFixed(1)} KB)
-          </span>
-        </div>
-      `;
-    }
-    if (uploadArea) {
-      uploadArea.style.borderColor = 'var(--success)';
-      uploadArea.querySelector('.ai-upload-icon').textContent = '📑';
-    }
-
-    // Extract text
-    try {
-      if (fileInfo) {
-        fileInfo.innerHTML += '<p style="color:var(--text-secondary);font-size:0.8rem;">⏳ Extracting text...</p>';
-      }
-      this._currentGenText = await FileProcessor.extractText(file);
-      this._currentGenFile = file;
-
-      if (fileInfo) {
-        fileInfo.innerHTML = `
-          <div class="file-ready">
-            ✅ <strong>${Views._escape(file.name)}</strong>
-            <span style="color:var(--text-secondary);font-weight:400;">
-              (${(file.size / 1024).toFixed(1)} KB) · ${this._currentGenText.length.toLocaleString()} chars extracted
-            </span>
-          </div>
-          <p style="color:var(--success);font-size:0.8rem;margin-top:4px;">✅ Text extracted successfully!</p>
-        `;
-      }
-    } catch (err) {
-      if (fileInfo) {
-        fileInfo.innerHTML = `
-          <p style="color:var(--danger);font-size:0.85rem;">❌ ${Views._escape(err.message)}</p>
-        `;
-      }
-      this._showToast('❌ ' + err.message);
-    }
-  },
-
-  async _startAIGeneration() {
-    if (!this._currentGenText) {
-      this._showToast('⚠️ Please upload a file first.');
-      return;
-    }
-
-    const description = document.getElementById('ai-description')?.value?.trim() || '';
-    const state = State.getState();
-    const geminiKey = state.settings.geminiApiKey || '';
-    const nvidiaKey = state.settings.nvidiaApiKey || '';
-
-    // Show loading, hide other states
-    const loadingEl = document.getElementById('ai-loading');
-    const errorEl = document.getElementById('ai-error');
-    const resultsEl = document.getElementById('ai-results');
-    if (loadingEl) loadingEl.style.display = 'block';
-    if (errorEl) errorEl.style.display = 'none';
-    if (resultsEl) resultsEl.style.display = 'none';
-
-    try {
-      const result = await AIGenerator.generate(this._currentGenText, description, geminiKey, nvidiaKey);
-
-      // Hide loading
-      if (loadingEl) loadingEl.style.display = 'none';
-
-      // Store result for later import
-      this._pendingAIDeck = result;
-
-      // Show results
-      if (resultsEl) {
-        resultsEl.style.display = 'block';
-        const previewCards = result.cards.slice(0, 10);
-        const remaining = result.cards.length - 10;
-        resultsEl.innerHTML = `
-          <div class="ai-results-header">
-            <div class="big-count">${result.cards.length}</div>
-            <p>flashcards generated</p>
-          </div>
-          <div style="text-align:center;margin-bottom:12px;">
-            <strong>${Views._escape(result.deckName)}</strong>
-            <p style="font-size:0.82rem;color:var(--text-secondary);">${Views._escape(result.deckDescription)}</p>
-          </div>
-          <div class="ai-card-preview">
-            ${previewCards.map(c => `
-              <div class="ai-preview-item">
-                <div class="ai-preview-front">${Views._escape(c.front)}</div>
-                <div class="ai-preview-back">${Views._escape(c.back)}</div>
-              </div>
-            `).join('')}
-            ${remaining > 0 ? `<div class="ai-preview-item" style="text-align:center;color:var(--text-muted);font-style:italic;">... and ${remaining} more</div>` : ''}
-          </div>
-          <div class="ai-results-actions">
-            <button class="btn btn-success" data-action="ai-import-deck">✅ Import to My Decks</button>
-            <button class="btn btn-secondary" data-action="ai-regenerate">🔄 Regenerate</button>
-          </div>
-        `;
-      }
-
-      // Scroll to results
-      if (resultsEl) resultsEl.scrollIntoView({ behavior: 'smooth' });
-    } catch (err) {
-      if (loadingEl) loadingEl.style.display = 'none';
-      console.error('AI generation error:', err);
-      if (errorEl) {
-        errorEl.style.display = 'block';
-        errorEl.innerHTML = `<p><strong>⚠️ Generation failed</strong></p><p style="font-size:0.85rem;">${Views._escape(err.message)}</p>`;
-      }
-    }
-  },
-
-  _importAIDeck() {
-    if (!this._pendingAIDeck) {
-      this._showToast('Nothing to import. Please generate first.');
-      return;
-    }
-
-    const { deckName, deckDescription, cards } = this._pendingAIDeck;
-    const deck = State.addDeck(deckName, deckDescription);
-
-    for (const card of cards) {
-      State.addCard(deck.id, card.front, card.back);
-    }
-
-    this._closeModal();
-    this._showToast(`✅ Imported "${deckName}" with ${cards.length} cards!`);
-    this._pendingAIDeck = null;
-    this._currentGenFile = null;
-    this._currentGenText = null;
-    location.hash = 'deck?id=' + deck.id;
-  },
-
-  _saveApiKey(settingKey, inputId) {
-    const input = document.getElementById(inputId);
-    if (!input) return;
-    const value = input.value.trim();
-    State.updateSettings({ [settingKey]: value });
-    this._showToast('✅ API key saved! (stored in your browser only)');
-    this.navigate();
-  }
-};
-
-// ===== 9. INITIALIZATION =====
+// ===== 8. INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize state
   State.init();
