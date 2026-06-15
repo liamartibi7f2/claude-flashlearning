@@ -63,4 +63,4 @@ MIT — feel free to use, modify, and share.
 
 ---
 
-Made with 🧠 by [Claude Flashlearning](https://github.com/Hoangbudy/claude-flashlearning)
+Made with 🧠 by [Claude Flashlearning](https://github.com/liamartibi7f2/claude-flashlearning)
